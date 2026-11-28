@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-25T01:15:56.347444Z",
+ "updated": "2026-11-25T03:50:22.072Z",
  "auth": {
-  "user": "naroa",
-  "salt": "edcc3350d323da78",
-  "hash": "4ce56aa9f62bfd1e788f9204313b0118d9964a749d0f9f31cc6dd26216b9a9a6"
+  "user": "admin",
+  "salt": "78d94580453d3b15",
+  "hash": "e43ec20972133c71ba27dd93c27521a4b2df1322df2323ee02d7a35398edfab2"
  },
  "store": {
   "id": "t_10ee297f",
@@ -3298,6 +3298,20 @@
    "desc": "",
    "active": true,
    "stock": {}
+  }
+ ],
+ "users": [
+  {
+   "user": "ale2004",
+   "name": "ale2004",
+   "salt": "30a9c9c148dd2044",
+   "hash": "b0b6d639b12eca10fe7066609ccc7ecb8bf4e6d24bff972f92553208d6f09279"
+  },
+  {
+   "user": "macevedo1987",
+   "name": "Macevedo1987",
+   "salt": "5a7b19b9adad2ec5",
+   "hash": "b5d3563306cbef216fcde933739fdaf71f03887052f26324cf7a663b1da2e8a1"
   }
  ]
 }
