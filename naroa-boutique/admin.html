@@ -341,6 +341,7 @@ h1 i,h2 i{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color
     <div class="brandrow"><div class="lg-badge"><img data-logo src="img/logo.jpg" alt=""></div><div><b id="sideName">Chula's Boutique</b><small>Panel</small></div></div>
     <button class="nav" data-view="productos" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 4 6v5h3v10h10V11h3V6l-5-3a3 3 0 0 1-6 0z"/></svg>Prendas</button>
     <button class="nav" data-view="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1-5H5z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Mi tienda</button>
+    <button class="nav" data-view="usuarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6.2 4.4 2.1 5 5.4"/></svg>Usuarios</button>
     <button class="nav" data-view="seguridad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Seguridad</button>
     <button class="nav" data-view="publicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg>Publicación</button>
     <div class="spacer"></div>
@@ -413,6 +414,10 @@ h1 i,h2 i{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color
         <div class="fld"><label for="secPass2">Repite la contraseña</label><div class="ipt"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="secPass2" type="password" class="has-eye" autocomplete="new-password"><button type="button" class="eye" data-eye="secPass2" aria-label="Mostrar contraseña" aria-pressed="false"></button></div></div>
         <button class="btn btn-dark" type="submit">Guardar acceso</button>
       </form>
+    </section>
+
+    <!-- USUARIOS -->
+    <section id="v-usuarios" hidden>
       <div class="panel" id="usersPanel">
         <h2>Usuarios del panel</h2><p class="help">Da acceso a otras personas de tu equipo con su propio usuario y contraseña. Los cambios se activan al publicar.</p>
         <ul class="ulist" id="uList"></ul>
@@ -573,10 +578,10 @@ function enterApp(){ $('#loginView').hidden = true; $('#appView').hidden = false
 $('#logout').addEventListener('click', function(){ try { sessionStorage.removeItem('nb_pw'); } catch (e2) {} SS.set(AUTH_KEY, null); LS.set(AUTH_KEY, null); location.reload(); });
 
 // ---------- navegación ----------
-var TITLES = { productos:['Tus prendas','Edita, suspende o agrega prendas a tu catálogo.'], tienda:['Mi tienda','Logotipo, contacto, dirección y horario.'], seguridad:['Seguridad','Tu usuario y contraseña del panel.'], publicar:['Publicación','Conexión para subir tus cambios al catálogo en línea.'] };
+var TITLES = { productos:['Tus prendas','Edita, suspende o agrega prendas a tu catálogo.'], tienda:['Mi tienda','Logotipo, contacto, dirección y horario.'], usuarios:['Usuarios','Da de alta o quita a las personas que pueden entrar a tu panel.'], seguridad:['Seguridad','Tu usuario y contraseña del panel.'], publicar:['Publicación','Conexión para subir tus cambios al catálogo en línea.'] };
 $$('.nav[data-view]').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.view); }); });
 function go(v){ view = v; $$('.nav[data-view]').forEach(function(b){ if (b.dataset.view === v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  ['productos','tienda','seguridad','publicar'].forEach(function(k){ $('#v-' + k).hidden = k !== v; });
+  ['productos','tienda','usuarios','seguridad','publicar'].forEach(function(k){ $('#v-' + k).hidden = k !== v; });
   $('#viewTitle').textContent = TITLES[v][0]; $('#viewSub').textContent = TITLES[v][1]; window.scrollTo(0,0); }
 
 // ---------- prendas ----------
