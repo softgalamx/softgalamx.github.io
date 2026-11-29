@@ -114,6 +114,13 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .carr{position:absolute;top:calc(50% - 1px);transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer;display:none;place-items:center;padding:0}
 .carr:hover{border-color:var(--ink)}.carr.l{left:0}.carr.r{right:0}
 @media(hover:hover){.cwrap.fl .carr.l,.cwrap.fr .carr.r{display:grid}}
+.frow{display:flex;align-items:center;gap:8px}.frow>.cwrap{flex:1 1 auto}
+.cdrop{position:relative;flex:none}
+.cbtn .chev{transition:transform .2s}.cbtn[aria-expanded=true] .chev{transform:rotate(180deg)}.cbtn.act{border-color:var(--ink);font-weight:600}
+.cbtn #colDot{background:conic-gradient(#b3202c,#e3bf45,#2c4a8a,#4f6b3a,#b3202c)}
+.cpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(440px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(30,15,15,.16);padding:14px}
+.cptitle{font-size:13px;color:var(--soft);margin:0 2px 10px}
+.cpgrid{display:flex;flex-wrap:wrap;gap:6px}
 .chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .chip small{color:var(--soft);font-size:12px}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.chip.on small{color:#ddd}
@@ -322,8 +329,13 @@ footer b{color:#fff}
       <select class="sel" id="sort" aria-label="Ordenar"><option value="new">Más recientes</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select>
     </div>
     <div class="chips" id="cats" aria-label="Tipo de prenda"></div>
-    <div class="chips" id="colors" aria-label="Color"></div>
-    <div class="chips" id="sizesF" aria-label="Talla"></div>
+    <div class="frow">
+      <div class="chips" id="sizesF" aria-label="Talla"></div>
+      <div class="cdrop" id="cdrop">
+        <button type="button" class="chip cbtn" id="colBtn" aria-expanded="false" aria-controls="colPanel" aria-haspopup="true"><span class="dot" id="colDot"></span><span id="colLbl">Color</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="cpanel" id="colPanel" hidden><div class="cptitle">Elige un color</div><div class="cpgrid" id="colors" aria-label="Color"></div></div>
+      </div>
+    </div>
     <div class="row3">
       <label>Precio hasta <b id="pmaxL"></b> <input type="range" id="pmax" step="50"></label>
       <label><input type="checkbox" id="onlyFav"> Solo favoritos</label>
@@ -457,7 +469,7 @@ function render(append,instant){const r=filtered(),g=$('#grid'),have=append?g.qu
  $('#count').textContent=`${r.length} prenda${r.length===1?'':'s'}${r.length>shown?' · mostrando '+shown:''}`;
  const a=[st.cat,st.col,st.coll,st.sz&&'talla '+st.sz,st.max<PMAX&&'hasta '+money(+st.max),st.fav&&'favoritos',st.q&&'“'+st.q+'”'].filter(Boolean);$('#active').textContent=a.length?'Filtros: '+a.join(' · '):'';
  $('#moreBtn').style.display=r.length>shown?'':'none';$('#pmaxL').textContent=money(+st.max);
- [['cat','cat'],['col','col'],['coll','coll'],['sz','sz']].forEach(([d,k])=>document.querySelectorAll(`[data-${d}]`).forEach(b=>b.classList.toggle('on',b.dataset[d]===st[k])));
+ [['cat','cat'],['col','col'],['coll','coll'],['sz','sz']].forEach(([d,k])=>document.querySelectorAll(`[data-${d}]`).forEach(b=>b.classList.toggle('on',b.dataset[d]===st[k])));colLabel();
  $('#favN').textContent=favs.size;$('#cartN').textContent=cart.reduce((a,l)=>a+l.qty,0)}
 const set=o=>{Object.assign(st,o);shown=24;render()};
 
@@ -601,6 +613,19 @@ if(location.hash.length>1&&byId[decodeURIComponent(location.hash.slice(1))])open
     new MutationObserver(upd).observe(el,{childList:true});
     upd();
   });
+})();
+
+// Filtro de color en botón desplegable (no ocupa una fila completa).
+function colLabel(){const b=document.getElementById('colBtn');if(!b)return;const on=document.querySelector('#colors [data-col].on'),c=on?on.dataset.col:'',d=c&&on.querySelector('.dot');
+ document.getElementById('colLbl').textContent=c||'Color';document.getElementById('colDot').style.background=d?d.style.background:'';b.classList.toggle('act',!!c)}
+(function(){
+  const btn=document.getElementById('colBtn'),pan=document.getElementById('colPanel');if(!btn)return;
+  const show=v=>{pan.hidden=!v;btn.setAttribute('aria-expanded',v)};
+  btn.addEventListener('click',()=>show(pan.hidden));
+  pan.addEventListener('click',e=>{if(e.target.closest('[data-col]'))setTimeout(()=>show(false),120)});
+  document.addEventListener('click',e=>{if(!pan.hidden&&!e.target.closest('#cdrop'))show(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){show(false);btn.focus()}});
+  colLabel();
 })();
 </script>
 </body>
