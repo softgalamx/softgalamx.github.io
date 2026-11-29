@@ -7,7 +7,7 @@
 <meta name="description" content="Catálogo digital de Naroa Boutique, Mexicali. Busca, filtra y arma tu pedido por WhatsApp.">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Naroa Boutique · Catálogo"><meta property="og:description" content="Elige tu talla, arma tu carrito y envía tu pedido por WhatsApp."><meta property="og:image" content="https://softgalamx.github.io/naroa-boutique/img/icon-512.png"><meta property="og:url" content="https://softgalamx.github.io/naroa-boutique/">
-<link rel="preconnect" href="https://wsrv.nl"><link rel="dns-prefetch" href="https://wsrv.nl"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{if((localStorage.getItem("naroaTema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://wsrv.nl"><link rel="dns-prefetch" href="https://wsrv.nl"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf8f4;--paper:#fff;--ink:#1f1a19;--soft:#6f6560;--line:#e8e0d8;--wine:#7a1f2b;--wine2:#5c1520;--sand:#efe6dc;--ok:#2f7a4a}
@@ -249,9 +249,9 @@ footer b{color:#fff}
 .sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.sizes button:disabled{text-decoration:line-through;color:#bbb;cursor:not-allowed;background:#f4f1ee}
 .guide{margin-top:10px;font-size:14px}.guide summary{cursor:pointer;color:var(--wine);font-weight:600;min-height:32px}.guide table{border-collapse:collapse;width:100%;margin:6px 0}.guide td,.guide th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 .thumbs{display:flex;gap:8px}.thumbs button{width:56px;aspect-ratio:3/4;border:0;padding:0;border-radius:8px;overflow:hidden;cursor:pointer}.thumbs img{width:100%;height:100%;object-fit:cover}
-.wafloat{position:fixed;left:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;background:#1f7a46;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:0 18px 0 14px;min-height:52px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
 .bigwa{font-family:Marcellus,serif;font-size:28px;margin-bottom:8px}
-@media(max-width:480px){.wafloat span{display:none}.wafloat{padding:0 15px}}
+
 .mlogo{touch-action:pan-y;position:relative;width:min(470px,94%);aspect-ratio:900/136;margin-bottom:8px;user-select:none}
 .mbase{position:absolute;inset:0;width:100%;height:100%}
 .ml{position:absolute;top:0;height:69.1%;padding:0;border:0;background:none;cursor:default;display:block;transform-origin:50% 100%;animation:float 3.6s ease-in-out infinite}
@@ -759,6 +759,65 @@ a.ptw.ask:hover .ptag,a.ptw.ask:focus-visible .ptag{background:#1f7a46;color:#ff
 @media(max-width:760px) and (orientation:portrait){.book{--bw:min(98vw,calc((100vh - 205px)*.75))}}
 @media(max-height:500px) and (orientation:landscape){.book{--bw:min(96vw,calc((100vh - 104px)*1.5))}}
 @media(max-width:760px){.modal{grid-template-rows:auto auto;align-content:start}.modal .mimg{min-height:0;height:min(64vh,133vw)}.modal .mimg>img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 20%}}
+
+
+
+/* Botones redondos del encabezado (WhatsApp y modo oscuro) */
+.ibtn.sq{width:44px;padding:0;justify-content:center;text-decoration:none}
+.wahd:hover{border-color:#25D366;background:#effaf3}
+.wahd svg{width:22px;height:22px}
+#themeBtn .i-sun{display:none}html[data-theme=dark] #themeBtn .i-sun{display:block}html[data-theme=dark] #themeBtn .i-moon{display:none}
+#themeBtn svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}#themeBtn:hover svg{transform:rotate(-25deg)}
+@media(max-width:480px){.top-actions{gap:6px}.ibtn.sq{width:40px;min-height:40px}}
+html.tswap,html.tswap *{transition:background-color .45s ease,color .45s ease,border-color .45s ease!important}
+
+/* ===== Modo oscuro "café espresso" ===== */
+html[data-theme=dark]{--bg:#17110f;--paper:#221915;--ink:#f3e7da;--soft:#bba897;--line:#3a2c25;--wine:#cf7c84;--wine2:#9e3a46;--sand:#2e221c;--ok:#6cc18d;color-scheme:dark}
+html[data-theme=dark] body{background:radial-gradient(1200px 600px at 80% -10%,#2a1d17 0,transparent 60%),var(--bg)}
+html[data-theme=dark] header.top,html[data-theme=dark] .bar{background:rgba(23,17,15,.88);backdrop-filter:blur(10px)}
+html[data-theme=dark] .promo{background:#5a1a24}
+html[data-theme=dark] :is(.btn:not(.alt):not(.wa):not(.mbtn),.qa,.mt-go,.toast,.chip.on,.flist .chip.on,.add:hover,.add.in,.sizes button.on){background:#e9d4bc;color:#1b120e;border-color:#e9d4bc}
+html[data-theme=dark] .ptag{background:linear-gradient(135deg,#8e2f3b,#6b1f2a);color:#fff8ef}
+html[data-theme=dark] .ptw.ask .ptag{background:#33261f;color:#efe2d4}
+html[data-theme=dark] .mbody .sizes button.on{background:linear-gradient(135deg,#8e2f3b,#6b1f2a);color:#fff}
+html[data-theme=dark] .mbody .szl b{background:#8e2f3b}
+html[data-theme=dark] :is(.mbody .sizes button,.mbody .guide table){background:var(--paper)}
+html[data-theme=dark] .mbody .sizes button:disabled,html[data-theme=dark] .sizes button:disabled{background:repeating-linear-gradient(135deg,#2a201b 0 6px,#251c17 6px 12px);color:#6f6157}
+html[data-theme=dark] :is(.ph .tag,.fav,.mnav button,.mnav span,.close){background:rgba(34,25,21,.9);color:var(--ink)}
+html[data-theme=dark] .sp{background:linear-gradient(160deg,#2a1f1a,#221915);border-color:var(--line)}
+html[data-theme=dark] .sp .spi{background:#3a2a22;color:#e5a9ae}
+html[data-theme=dark] .sp i.spi{background:#1f3326}html[data-theme=dark] .sp i.spi.few{background:#3d2c14}html[data-theme=dark] .sp i.spi.no{background:#2e2723}
+html[data-theme=dark] .sp small{color:#9c8a7d}
+html[data-theme=dark] .mbody .guide summary{background:#2a1f1a;border-color:#6b4a40;color:#e5a9ae}
+html[data-theme=dark] .mbody .guide[open] summary{background:#8e2f3b;color:#fff;border-color:#8e2f3b}
+html[data-theme=dark] .mbody dl{background:#2a1f1a}
+html[data-theme=dark] :is(.badge.ok,.hwa-ic){background:#1f3326;color:#8fd6a8}
+html[data-theme=dark] .badge.few{background:#3d2c14;color:#f0c27a}
+html[data-theme=dark] .badge.out,html[data-theme=dark] .card.sold .add{background:#2e2723;color:#b3a396}
+html[data-theme=dark] .magteaser{background:linear-gradient(110deg,#221915,#2c1f19)}
+html[data-theme=dark] .card:hover{border-color:#6b4a40;box-shadow:0 0 0 1px #6b4a40,0 18px 40px rgba(0,0,0,.45)}
+html[data-theme=dark] .ph::before{background:linear-gradient(115deg,transparent 38%,rgba(255,235,210,.22) 50%,transparent 62%)}
+html[data-theme=dark] .info{background:#0f0a08}
+html[data-theme=dark] footer{background:#0b0706;color:#a8968a}
+html[data-theme=dark] .ldel{color:#a8968a}
+html[data-theme=dark] .wahd:hover{background:#1f3326}
+html[data-theme=dark] .stats{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme=dark] .hero h1 em{background:linear-gradient(transparent 78%,rgba(207,124,132,.18) 78%)}
+html[data-theme=dark] .ph:has(>img:not(.ok)){background:linear-gradient(100deg,#2e221c 40%,#3a2b23 50%,#2e221c 60%) #2e221c;background-size:200% 100%}
+html[data-theme=dark] :is(.ov){background:rgba(5,3,2,.7)}
+html[data-theme=dark] .side-bg{background:rgba(5,3,2,.6)}
+html[data-theme=dark] .rng input{accent-color:#cf7c84}
+html[data-theme=dark] .walink{color:#6fd39a}
+html[data-theme=dark] .capask{color:#fff}
+html[data-theme=dark] header.top .logo{filter:invert(1) sepia(.25) saturate(1.4) hue-rotate(-10deg) brightness(1.05)}
+html[data-theme=dark] .chip.on *,html[data-theme=dark] .flist .chip.on *{color:inherit!important;opacity:.8}
+html[data-theme=dark] .dot{border-color:rgba(255,235,210,.45)}
+html[data-theme=dark] .chip.on .dot{border-color:rgba(0,0,0,.35)}
+/* La revista conserva sus páginas claras de papel */
+html[data-theme=dark] :is(.book,.mg-th,.flip){--bg:#fbf8f4;--paper:#fff;--ink:#1f1a19;--soft:#6f6560;--line:#e8e0d8;--wine:#7a1f2b;--wine2:#5c1520;--sand:#efe6dc}
+html[data-theme=dark] .book :is(.ptag){background:linear-gradient(135deg,#7a1f2b,#5c1520);color:#fff}
+html[data-theme=dark] .book .ptw.ask .ptag{background:#efe6dc;color:#1f1a19}
+html[data-theme=dark] .book .pg-prod .bt button{background:#1f1a19;color:#fff;border-color:#1f1a19}html[data-theme=dark] .book .pg-prod .bt button.alt{background:transparent;color:#1f1a19}
 </style>
 </head>
 <body>
@@ -767,6 +826,8 @@ a.ptw.ask:hover .ptag,a.ptw.ask:focus-visible .ptag{background:#1f7a46;color:#ff
 <header class="top" id="hdr">
   <a class="brand" href="#inicio" aria-label="NAROA Boutique, inicio"><img class="logo" src="img/marca-naroa.png" alt="NAROA Boutique"></a>
   <div class="top-actions">
+    <a class="ibtn sq wahd" target="_blank" rel="noopener" data-wa="Hola Naroa Boutique 👋 Vengo de su catálogo en línea y me gustaría que me ayudaran con unas prendas que vi. ¡Gracias! ✨" href="#" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="#25D366" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1.1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Z"/><path fill="#fff" d="M23.2 19.2c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4a3.8 3.8 0 0 0-1.2 2.8c0 1.7 1.2 3.3 1.4 3.5.2.2 2.4 3.6 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6l-.4-.3Z"/></svg></a>
+    <button class="ibtn sq" id="themeBtn" type="button" aria-label="Cambiar a modo oscuro" title="Modo oscuro"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
     <button class="ibtn" id="favBtn" aria-label="Favoritos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Favoritos</span><span class="n" id="favN">0</span></button>
     <button class="ibtn" id="cartBtn" aria-label="Carrito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 0 1 6 0"/></svg><span class="lbl">Carrito</span><span class="n" id="cartN">0</span></button>
   </div>
@@ -864,7 +925,7 @@ a.ptw.ask:hover .ptag,a.ptw.ask:focus-visible .ptag{background:#1f7a46;color:#ff
   <div class="dl" id="dList"></div>
   <div class="df" id="dFoot"></div>
 </aside>
-<a class="wafloat" target="_blank" rel="noopener" data-wa href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span data-phone></span></a>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1353,6 +1414,14 @@ document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.
 
 // Pausa el carrusel cuando no está a la vista (ahorra trabajo al navegar el catálogo).
 (function(){const sl=document.getElementById('slides');if(!sl||!window.IntersectionObserver)return;new IntersectionObserver(es=>{window.__heroOff=!es[0].isIntersecting},{threshold:.15}).observe(sl)})();
+
+
+
+// Modo oscuro (café): se recuerda en el dispositivo.
+(function(){const b=document.getElementById('themeBtn');if(!b)return;const H=document.documentElement;
+  const sync=()=>{const d=H.dataset.theme==='dark';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=d?'Modo claro':'Modo oscuro';
+    let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=d?'#17110f':'#fbf8f4'};
+  b.addEventListener('click',()=>{H.classList.add('tswap');const d=H.dataset.theme!=='dark';if(d)H.dataset.theme='dark';else delete H.dataset.theme;try{localStorage.setItem('naroaTema',d?'dark':'light')}catch(e){}sync();setTimeout(()=>H.classList.remove('tswap'),500)});sync()})();
 </script>
 </body>
 </html>
