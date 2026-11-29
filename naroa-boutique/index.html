@@ -7,7 +7,7 @@
 <meta name="description" content="Catálogo digital de Naroa Boutique, Mexicali. Busca, filtra y arma tu pedido por WhatsApp.">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Naroa Boutique · Catálogo"><meta property="og:description" content="Elige tu talla, arma tu carrito y envía tu pedido por WhatsApp."><meta property="og:image" content="https://softgalamx.github.io/naroa-boutique/img/icon-512.png"><meta property="og:url" content="https://softgalamx.github.io/naroa-boutique/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://wsrv.nl"><link rel="dns-prefetch" href="https://wsrv.nl"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf8f4;--paper:#fff;--ink:#1f1a19;--soft:#6f6560;--line:#e8e0d8;--wine:#7a1f2b;--wine2:#5c1520;--sand:#efe6dc;--ok:#2f7a4a}
@@ -708,7 +708,15 @@ a.ptw.ask:hover .ptag,a.ptw.ask:focus-visible .ptag{background:#1f7a46;color:#ff
 @media(prefers-reduced-motion:reduce){.sp i.spi::after{animation:none}}
 
 /* Rendimiento: no dibujar tarjetas fuera de pantalla */
-.grid .card.in{content-visibility:auto;contain-intrinsic-size:auto 520px}
+
+/* Carga de fotos: brillo suave mientras llega la foto y aparición al cargar */
+@keyframes shim{from{background-position:150% 0}to{background-position:-50% 0}}
+.ph:has(>img:not(.ok)),.colcard:has(>img:not(.ok)){background:linear-gradient(100deg,var(--sand) 40%,#f8f1ea 50%,var(--sand) 60%) var(--sand);background-size:200% 100%;animation:shim 1.3s linear infinite}
+.ph>img,.colcard>img{transition:opacity .35s ease}
+.ph>img:not(.ok){opacity:0}
+.grid .rv{transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+@media(max-width:760px){.grid .rv{transform:translateY(16px)}.grid .card:nth-child(n){transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.ph,.colcard{animation:none!important}.ph>img{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -844,7 +852,9 @@ cart=cart.filter(l=>byId[l.id]&&!byId[l.id].out&&!sizeOut(byId[l.id],l.size));
 // Fotos al tamaño en que se muestran (WebP vía wsrv.nl); si falla, se usa la foto original y luego el logo.
 const imgW=(src,w)=>/^https?:\/\//i.test(src||'')?'https://wsrv.nl/?url='+encodeURIComponent(src)+'&w='+w+'&we&output=webp&q=78':src;
 const IMGERR=`if(!this.dataset.f&&this.dataset.o){this.dataset.f=1;this.src=this.dataset.o}else{this.onerror=null;this.src='img/logo.jpg'}`;
-const imgTag=(src,alt,eager,w)=>`<img src="${esc(imgW(src,w||(eager?1400:600)))}" data-o="${esc(src)}" alt="${esc(alt)}" ${eager?'':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="${IMGERR}">`;
+const imgTag=(src,alt,eager,w)=>{const ext=/^https?:\/\//i.test(src||''),W=w||(eager?1400:600);
+  const set=ext&&!eager&&!w?` srcset="${esc(imgW(src,360))} 360w, ${esc(imgW(src,600))} 600w" sizes="(max-width:600px) 48vw, 300px"`:'';
+  return `<img src="${esc(imgW(src,W))}"${set} data-o="${esc(src)}" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="${IMGERR}">`};
 const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const badge=x=>x.out?'<span class="badge out">Agotado</span>':x.status==='pocas'?'<span class="badge few">Últimas piezas</span>':'<span class="badge ok">Disponible</span>';
 const freeSizes=x=>x.sizes.filter(s=>!sizeOut(x,s));
@@ -913,7 +923,7 @@ function card(x){const n=inCart(x.id),fs=freeSizes(x);return`<article class="car
  <div class="cb" style="position:relative"><button class="fav ${favs.has(x.id)?'on':''}" style="top:-48px" data-fav="${esc(x.id)}" aria-label="Favorito">${heart}</button><h3>${esc(x.n)}</h3><div class="meta"><span class="dot" style="background:${x.hex}"></span>${esc(x.col)} · ${esc(x.cat)}</div>
  ${x.sizes.length?`<div class="szs">${x.sizes.map(s=>`<span class="${sizeOut(x,s)?'out':''}">${esc(s)}</span>`).join('')}</div>`:''}
  ${x.p!=null?`<div class="ptw"><span class="ptag">${money(x.p)}<small>MXN</small></span></div>`:`<a class="ptw ask" href="#" data-askp="${esc(x.id)}" title="Pregunta el precio por WhatsApp"><span class="ptag"><svg class="wai" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Precio por WhatsApp</span></a>`}${x.out?'<button class="add" disabled>Agotado</button>':`<button class="add ${n?'in':''}" data-quick="${esc(x.id)}">${n?'En tu carrito ('+n+')':'Añadir al carrito'}</button>`}</div></article>`}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px 160px 0px'});
 const moreIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&filtered().length>shown){shown+=24;render(true)}},{rootMargin:'400px'});
 function render(append,instant){const r=filtered(),g=$('#grid'),have=append?g.querySelectorAll('.card').length:0;
  if(append&&have&&r.length)g.insertAdjacentHTML('beforeend',r.slice(have,shown).map(card).join(''));else g.innerHTML=r.length?r.slice(0,shown).map(card).join(''):`<div class="empty" style="grid-column:1/-1"><h3 class="disp" style="font-size:26px">No encontramos prendas con esos filtros</h3><p>Prueba con otra palabra o limpia los filtros.</p><button class="btn alt" id="clear2">Limpiar filtros</button></div>`;
