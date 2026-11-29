@@ -106,21 +106,39 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .search{flex:1 1 240px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:0 14px;min-height:46px}
 .search input{border:0;outline:0;background:none;width:100%;font-size:16px}
 .sel{min-height:46px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:0 14px;font-size:15px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}.chips::-webkit-scrollbar{display:none}
-.cwrap{position:relative;min-width:0}
-.cwrap.fr .chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
-.cwrap.fl .chips{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);mask-image:linear-gradient(90deg,transparent,#000 64px)}
-.cwrap.fl.fr .chips{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
-.carr{position:absolute;top:calc(50% - 1px);transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer;display:none;place-items:center;padding:0}
-.carr:hover{border-color:var(--ink)}.carr.l{left:0}.carr.r{right:0}
-@media(hover:hover){.cwrap.fl .carr.l,.cwrap.fr .carr.r{display:grid}}
-.frow{display:flex;align-items:center;gap:8px}.frow>.cwrap{flex:1 1 auto}
-.cdrop{position:relative;flex:none}
-.cbtn .chev{transition:transform .2s}.cbtn[aria-expanded=true] .chev{transform:rotate(180deg)}.cbtn.act{border-color:var(--ink);font-weight:600}
-.cbtn #colDot{background:conic-gradient(#b3202c,#e3bf45,#2c4a8a,#4f6b3a,#b3202c)}
-.cpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(440px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(30,15,15,.16);padding:14px}
-.cptitle{font-size:13px;color:var(--soft);margin:0 2px 10px}
-.cpgrid{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+/* Panel lateral de filtros */
+.shop{max-width:1280px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:22px max(4vw,16px) 40px;align-items:start}
+.shop main{max-width:none;margin:0;padding:0;min-width:0}
+.side{position:sticky;top:calc(var(--hh,64px) + 14px);max-height:calc(100vh - var(--hh,64px) - 28px);overflow-y:auto;scrollbar-width:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 16px}
+.side::-webkit-scrollbar{display:none}
+.side-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.side-hd b{font-family:Marcellus,serif;font-weight:400;font-size:22px}
+.side-x{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:22px;line-height:1;cursor:pointer}
+.fg{padding:14px 0;border-bottom:1px solid var(--line)}.fg h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700}
+.flist{display:grid;gap:2px}
+.flist .chip{width:100%;justify-content:space-between;border:0;background:transparent;border-radius:10px;min-height:36px;padding:0 10px}
+.flist .chip:hover{background:var(--sand,#f1ebe4)}.flist .chip.on{background:var(--ink);color:#fff}
+.fwrap{display:flex;flex-wrap:wrap;gap:6px}.fwrap .chip{min-height:34px;padding:0 12px;font-size:13px}
+.rng{display:grid;gap:6px;font-size:14px;color:var(--soft)}.rng b{color:var(--ink)}.rng input{accent-color:var(--wine);width:100%}
+.checks{display:grid;gap:8px;font-size:14px}.checks label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.side .linkbtn{margin-top:8px;padding:0}
+.side-ft{display:none}.side-bg{display:none}
+.topbar{position:sticky;top:var(--hh,64px);z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 14px;margin-bottom:4px;background:linear-gradient(var(--bg) 85%,transparent)}
+.topbar .search{flex:1 1 240px}
+.fbtn{display:none}.fbtn .n[hidden]{display:none}
+.chip.on .dot{border-color:rgba(255,255,255,.7)}
+@media(max-width:900px){
+ .shop{grid-template-columns:1fr;gap:0}
+ .fbtn{display:inline-flex}
+ .topbar .search{order:3;flex-basis:100%}.topbar .sel{flex:1}
+ .side{position:fixed;inset:0 auto 0 0;top:0;z-index:80;width:min(340px,88vw);max-height:none;height:100%;border-radius:0 20px 20px 0;border-left:0;transform:translateX(-105%);transition:transform .28s ease;padding-bottom:0;display:flex;flex-direction:column}
+ .shop.open .side{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.2)}
+ .side-x{display:grid;place-items:center}
+ .side-ft{display:block;position:sticky;bottom:0;margin-top:auto;padding:14px 0 18px;background:linear-gradient(transparent,var(--paper) 30%)}.side-ft .btn{width:100%}
+ .shop.open .side-bg{display:block;position:fixed;inset:0;z-index:79;background:rgba(20,10,10,.38)}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){.side{transition:none}}
+
 .chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .chip small{color:var(--soft);font-size:12px}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.chip.on small{color:#ddd}
@@ -322,35 +340,34 @@ footer b{color:#fff}
 
 <section class="cols"><h2>Colecciones</h2><div class="colrow" id="colrow"></div></section>
 
-<div class="bar" id="catalogo">
-  <div class="bar-in">
-    <div class="row1">
-      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca: vestido satín, polka dots, negro…" aria-label="Buscar prendas"></label>
-      <select class="sel" id="sort" aria-label="Ordenar"><option value="new">Más recientes</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select>
-    </div>
-    <div class="chips" id="cats" aria-label="Tipo de prenda"></div>
-    <div class="frow">
-      <div class="chips" id="sizesF" aria-label="Talla"></div>
-      <div class="cdrop" id="cdrop">
-        <button type="button" class="chip cbtn" id="colBtn" aria-expanded="false" aria-controls="colPanel" aria-haspopup="true"><span class="dot" id="colDot"></span><span id="colLbl">Color</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="cpanel" id="colPanel" hidden><div class="cptitle">Elige un color</div><div class="cpgrid" id="colors" aria-label="Color"></div></div>
-      </div>
-    </div>
-    <div class="row3">
-      <label>Precio hasta <b id="pmaxL"></b> <input type="range" id="pmax" step="50"></label>
+<div class="shop" id="catalogo">
+  <aside class="side" id="side" aria-label="Filtros">
+    <div class="side-hd"><b>Filtros</b><button type="button" class="side-x" id="sideX" aria-label="Cerrar filtros">×</button></div>
+    <div class="fg"><h4>Tipo de prenda</h4><div class="flist" id="cats" aria-label="Tipo de prenda"></div></div>
+    <div class="fg"><h4>Color</h4><div class="fwrap cgrid" id="colors" aria-label="Color"></div></div>
+    <div class="fg"><h4>Talla</h4><div class="fwrap" id="sizesF" aria-label="Talla"></div></div>
+    <div class="fg"><h4>Precio</h4><label class="rng"><span>Hasta <b id="pmaxL"></b></span><input type="range" id="pmax" step="50"></label></div>
+    <div class="fg checks">
       <label><input type="checkbox" id="onlyFav"> Solo favoritos</label>
       <label><input type="checkbox" id="hideOut"> Ocultar agotadas</label>
-      <button class="linkbtn" id="clear">Limpiar filtros</button>
     </div>
-  </div>
-</div>
+    <button class="linkbtn" id="clear">Limpiar filtros</button>
+    <div class="side-ft"><button type="button" class="btn" id="sideOk">Ver prendas</button></div>
+  </aside>
+  <div class="side-bg" id="sideBg"></div>
 
 <main>
+  <div class="topbar">
+    <button type="button" class="ibtn fbtn" id="fBtn" aria-controls="side" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros <span class="n" id="fN" hidden></span></button>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca: vestido satín, polka dots, negro…" aria-label="Buscar prendas"></label>
+    <select class="sel" id="sort" aria-label="Ordenar"><option value="new">Más recientes</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select>
+  </div>
   <div class="recent" id="recent" hidden><h3>Vistas recientemente</h3><div class="rrow" id="rrow"></div></div>
   <div class="resinfo"><span id="count"></span><span id="active"></span></div>
   <div class="grid" id="grid"></div>
   <div class="more"><button class="btn alt" id="moreBtn">Ver más prendas</button></div>
 </main>
+</div>
 
 <section class="info" id="visitanos">
   <div class="info-in">
@@ -469,7 +486,7 @@ function render(append,instant){const r=filtered(),g=$('#grid'),have=append?g.qu
  $('#count').textContent=`${r.length} prenda${r.length===1?'':'s'}${r.length>shown?' · mostrando '+shown:''}`;
  const a=[st.cat,st.col,st.coll,st.sz&&'talla '+st.sz,st.max<PMAX&&'hasta '+money(+st.max),st.fav&&'favoritos',st.q&&'“'+st.q+'”'].filter(Boolean);$('#active').textContent=a.length?'Filtros: '+a.join(' · '):'';
  $('#moreBtn').style.display=r.length>shown?'':'none';$('#pmaxL').textContent=money(+st.max);
- [['cat','cat'],['col','col'],['coll','coll'],['sz','sz']].forEach(([d,k])=>document.querySelectorAll(`[data-${d}]`).forEach(b=>b.classList.toggle('on',b.dataset[d]===st[k])));colLabel();
+ [['cat','cat'],['col','col'],['coll','coll'],['sz','sz']].forEach(([d,k])=>document.querySelectorAll(`[data-${d}]`).forEach(b=>b.classList.toggle('on',b.dataset[d]===st[k])));sideCount([st.cat,st.col,st.coll,st.sz,st.fav,st.hideOut,+st.max<PMAX].filter(Boolean).length);
  $('#favN').textContent=favs.size;$('#cartN').textContent=cart.reduce((a,l)=>a+l.qty,0)}
 const set=o=>{Object.assign(st,o);shown=24;render()};
 
@@ -601,31 +618,15 @@ if(location.hash.length>1&&byId[decodeURIComponent(location.hash.slice(1))])open
 }
 }
 
-// Filas de filtros: sin barra de desplazamiento; desvanecido y flechas cuando hay más opciones a los lados.
+// Panel lateral de filtros (en celular se abre desde la izquierda con el botón "Filtros").
+function sideCount(n){const e=document.getElementById('fN');if(e){e.hidden=!n;e.textContent=n}}
 (function(){
-  const svg=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d<0?'m15 18-6-6 6-6':'m9 18 6-6-6-6'}"/></svg>`;
-  document.querySelectorAll('.bar-in .chips').forEach(el=>{
-    const w=document.createElement('div');w.className='cwrap';el.before(w);w.append(el);
-    const upd=()=>{const max=el.scrollWidth-el.clientWidth;w.classList.toggle('fl',el.scrollLeft>2);w.classList.toggle('fr',el.scrollLeft<max-2)};
-    [-1,1].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='carr '+(d<0?'l':'r');b.tabIndex=-1;b.setAttribute('aria-label',d<0?'Ver opciones anteriores':'Ver más opciones');b.innerHTML=svg(d);b.onclick=()=>el.scrollBy({left:d*Math.max(160,el.clientWidth*.7)});w.append(b)});
-    el.addEventListener('scroll',upd,{passive:true});
-    if(window.ResizeObserver)new ResizeObserver(upd).observe(el);else addEventListener('resize',upd);
-    new MutationObserver(upd).observe(el,{childList:true});
-    upd();
-  });
-})();
-
-// Filtro de color en botón desplegable (no ocupa una fila completa).
-function colLabel(){const b=document.getElementById('colBtn');if(!b)return;const on=document.querySelector('#colors [data-col].on'),c=on?on.dataset.col:'',d=c&&on.querySelector('.dot');
- document.getElementById('colLbl').textContent=c||'Color';document.getElementById('colDot').style.background=d?d.style.background:'';b.classList.toggle('act',!!c)}
-(function(){
-  const btn=document.getElementById('colBtn'),pan=document.getElementById('colPanel');if(!btn)return;
-  const show=v=>{pan.hidden=!v;btn.setAttribute('aria-expanded',v)};
-  btn.addEventListener('click',()=>show(pan.hidden));
-  pan.addEventListener('click',e=>{if(e.target.closest('[data-col]'))setTimeout(()=>show(false),120)});
-  document.addEventListener('click',e=>{if(!pan.hidden&&!e.target.closest('#cdrop'))show(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){show(false);btn.focus()}});
-  colLabel();
+  const shop=document.getElementById('catalogo'),btn=document.getElementById('fBtn');if(!shop||!btn)return;
+  const show=v=>{shop.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':''};
+  btn.addEventListener('click',()=>show(true));
+  ['sideX','sideBg','sideOk'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{show(false);if(id==='sideOk')shop.scrollIntoView()}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shop.classList.contains('open'))show(false)});
+  matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)show(false)});
 })();
 </script>
 </body>
