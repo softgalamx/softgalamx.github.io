@@ -1274,7 +1274,7 @@ document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.
 
 // Animación de entrada: solo al abrir la ficha o el carrito (no al elegir talla).
 (function(){[['#modal','show'],['#drawer','show']].forEach(([q,c])=>{const e=document.querySelector(q);if(!e)return;let was=e.classList.contains(c),t;
-  new MutationObserver(()=>{const now=e.classList.contains(c);if(now&&!was){e.classList.add('anim');clearTimeout(t);t=setTimeout(()=>e.classList.remove('anim'),1500)}if(!now)e.classList.remove('anim');was=now}).observe(e,{attributes:true,attributeFilter:['class']})})})();
+  new MutationObserver(()=>{const now=e.classList.contains(c);if(now&&!was){e.classList.add('anim');clearTimeout(t);t=setTimeout(()=>e.classList.remove('anim'),1500)}if(!now&&e.classList.contains('anim'))e.classList.remove('anim');was=now}).observe(e,{attributes:true,attributeFilter:['class']})})})();
 
 // Pausa el carrusel cuando no está a la vista (ahorra trabajo al navegar el catálogo).
 (function(){const sl=document.getElementById('slides');if(!sl||!window.IntersectionObserver)return;new IntersectionObserver(es=>{window.__heroOff=!es[0].isIntersecting},{threshold:.15}).observe(sl)})();
