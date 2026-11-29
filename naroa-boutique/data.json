@@ -2,8 +2,8 @@
  "updated": "2026-11-25T03:50:22.072Z",
  "auth": {
   "user": "admin",
-  "salt": "78d94580453d3b15",
-  "hash": "e43ec20972133c71ba27dd93c27521a4b2df1322df2323ee02d7a35398edfab2"
+  "salt": "fcfe4b296e7d946c",
+  "hash": "a4f0d00fb5d62df1ff712b613e19a6905d0f4a0d5d69c30244064a4ba42b7ab8"
  },
  "store": {
   "id": "t_10ee297f",
