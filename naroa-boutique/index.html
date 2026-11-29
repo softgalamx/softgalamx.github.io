@@ -7,7 +7,7 @@
 <meta name="description" content="Catálogo digital de Naroa Boutique, Mexicali. Busca, filtra y arma tu pedido por WhatsApp.">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Naroa Boutique · Catálogo"><meta property="og:description" content="Elige tu talla, arma tu carrito y envía tu pedido por WhatsApp."><meta property="og:image" content="https://softgalamx.github.io/naroa-boutique/img/icon-512.png"><meta property="og:url" content="https://softgalamx.github.io/naroa-boutique/">
-<script>try{if((localStorage.getItem("naroaTema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://wsrv.nl"><link rel="dns-prefetch" href="https://wsrv.nl"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{if(sessionStorage.getItem("naroaTema")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script><meta name="color-scheme" content="light"><link rel="preconnect" href="https://wsrv.nl"><link rel="dns-prefetch" href="https://wsrv.nl"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf8f4;--paper:#fff;--ink:#1f1a19;--soft:#6f6560;--line:#e8e0d8;--wine:#7a1f2b;--wine2:#5c1520;--sand:#efe6dc;--ok:#2f7a4a}
@@ -1421,7 +1421,7 @@ document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.
 (function(){const b=document.getElementById('themeBtn');if(!b)return;const H=document.documentElement;
   const sync=()=>{const d=H.dataset.theme==='dark';b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=d?'Modo claro':'Modo oscuro';
     let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=d?'#17110f':'#fbf8f4'};
-  b.addEventListener('click',()=>{H.classList.add('tswap');const d=H.dataset.theme!=='dark';if(d)H.dataset.theme='dark';else delete H.dataset.theme;try{localStorage.setItem('naroaTema',d?'dark':'light')}catch(e){}sync();setTimeout(()=>H.classList.remove('tswap'),500)});sync()})();
+  b.addEventListener('click',()=>{H.classList.add('tswap');const d=H.dataset.theme!=='dark';if(d)H.dataset.theme='dark';else delete H.dataset.theme;try{sessionStorage.setItem('naroaTema',d?'dark':'light');localStorage.removeItem('naroaTema')}catch(e){}sync();setTimeout(()=>H.classList.remove('tswap'),500)});sync()})();
 </script>
 </body>
 </html>
