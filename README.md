@@ -29,6 +29,7 @@ node tools/test-slug.mjs                                  # pruebas de URL
 node tools/tiendas.mjs listar
 node tools/tiendas.mjs crear "Nombre de la boutique"      # crea /<slug>/ con usuario y contraseña
 node tools/tiendas.mjs sincronizar                        # después de cambiar algo en plantilla/
+node tools/fichas-naroa.mjs                               # fichas con foto para WhatsApp (naroa-boutique/p/)
 ```
 
 ## Reglas

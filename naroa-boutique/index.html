@@ -606,6 +606,26 @@ a.ptw.ask:hover .ptag,a.ptw.ask:focus-visible .ptag{background:#1f7a46;color:#ff
 @media(max-width:760px) and (orientation:portrait){.mag-rot{display:block;text-align:center;font-size:13px;color:#f1cf8a;padding:0 16px 14px}.mag-hint{display:none}}
 @media(max-height:500px) and (orientation:landscape){.mag-top{padding:4px 12px}.mag-hint,.mag-prog{display:none}.book{--bw:min(96vw,calc((100vh - 64px)*1.5))}.mag-nav{width:40px;height:40px}.mag-stage{padding-bottom:0}}
 .pg-prod .ptw.ask .ptag{font-size:calc(var(--pw,300px)*.032);padding:calc(var(--pw,300px)*.018) calc(var(--pw,300px)*.03) calc(var(--pw,300px)*.018) calc(var(--pw,300px)*.06)}.pg-prod .ptw.ask .wai{width:1.1em;height:1.1em}.pg-prod .ptw::before{display:none}
+
+/* Revista en celular vertical: una sola hoja, lo más grande posible */
+@media(max-width:760px) and (orientation:portrait){
+ .mag-top{padding:8px 10px}.mag-brand{font-size:19px}
+ .book{--bw:min(98vw,calc((100vh - 150px)*.75));aspect-ratio:3/4}
+ .book .bl{display:none}.book .br{border-radius:6px}.book.solo-r,.book.solo-l{transform:none}
+ .flip{width:100%}.flip.r,.flip.l{left:0}.ush{width:100%}.ush.r,.ush.l{left:0}.book::before{display:none}
+ .br::after{display:none}
+ .mag-prog{margin:0 10px}
+}
+/* Tarjetas: destello de luz y leve movimiento al pasar el mouse (sin lupa) */
+.ph .zoom,.ph .ring{display:none!important}
+.ph::before{content:"";position:absolute;inset:-10%;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);transform:translateX(-130%)}
+@media(hover:hover) and (pointer:fine){
+ .grid .card.in{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+ .grid .card.in:hover{transform:translateY(-6px);transition-delay:0s}
+ .card:hover .ph::before{transform:translateX(130%);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+ .ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+ .card:hover .ph img:not(.zoom){transform:scale(1.05)}
+}
 </style>
 </head>
 <body>
@@ -697,7 +717,7 @@ a.ptw.ask:hover .ptag,a.ptw.ask:focus-visible .ptag{background:#1f7a46;color:#ff
   </div>
   <div class="mag-prog"><i id="magBar"></i></div>
   <div class="mag-hint" id="magHint">Desliza o usa las flechas para pasar página</div>
-  <div class="mag-rot" id="magRot">📱↻ Gira tu celular para ver la revista más grande</div>
+  <div class="mag-rot" id="magRot">📱↻ Gira tu celular para verla abierta a dos páginas</div>
 </div>
 <div class="ov" id="ov"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName"></div>
@@ -744,12 +764,13 @@ const badge=x=>x.out?'<span class="badge out">Agotado</span>':x.status==='pocas'
 const freeSizes=x=>x.sizes.filter(s=>!sizeOut(x,s));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1900)};
 const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-// Plantilla de WhatsApp para pedir el precio de una prenda (foto, nombre y enlace directo).
-const askMsg=x=>{const abs=u=>{try{return new URL(u,location.href).href}catch(e){return u}};const link=location.origin+location.pathname+'#'+encodeURIComponent(x.id);
-  const sz=(typeof cur!=='undefined'&&cur===x.id&&typeof selSize!=='undefined'&&selSize)?selSize:'';
-  return [`📸 ${abs(x.img)}`,``,`✦ *N A R O A* ✦`,`_Boutique · Mexicali_`,``,`Hola 🤍 me enamoré de esta pieza y quiero saber su *precio*:`,``,
-    `┏━━━━━━━━━━━━━━━`,`┃ 👗 *${x.n}*`,`┃ 🏷️ ${x.c}`,`┃ 🎨 ${x.col} · ${x.cat}`,`┃ 📏 ${sz?'Mi talla: *'+sz+'*':'Tallas: '+((x.sizes&&x.sizes.length)?x.sizes.join(' · '):'única')}`,`┗━━━━━━━━━━━━━━━`,``,
-    `¿Está disponible${sz?' en mi talla':''}? ¡Gracias! ✨`,``,`🔗 Verla en el catálogo:`,link].join('\n')};
+// Mensaje de WhatsApp para pedir el precio. El enlace de la ficha hace que WhatsApp muestre la foto de la prenda.
+const DIRB=location.origin+location.pathname.replace(/[^/]*$/,'');let FICHAS=new Set();
+fetch(DIRB+'p/ids.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>FICHAS=new Set(a)).catch(()=>{});
+const askMsg=x=>{const sz=(typeof cur!=='undefined'&&cur===x.id&&typeof selSize!=='undefined'&&selSize)?selSize:'';
+  const link=FICHAS.has(x.id)?DIRB+'p/'+encodeURIComponent(x.id)+'.html':DIRB+'#'+encodeURIComponent(x.id);
+  const foto=FICHAS.has(x.id)?'':`\n\nFoto: ${(()=>{try{return new URL(x.img,location.href).href}catch(e){return x.img}})()}`;
+  return `Hola ${S.name||'Naroa'} 🤍\nVi este *${x.n}* en su catálogo y me encantó.\n¿Me podrían decir su precio y si lo tienen ${sz?'en talla *'+sz+'*':'disponible'}?\n\n${link}${foto}`};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-askp]');if(!a)return;e.preventDefault();e.stopPropagation();const x=byId[a.dataset.askp];if(!x)return;
   window.open(waLink(askMsg(x)),'_blank','noopener');toast('Abriendo WhatsApp…')},true);
 
@@ -1016,7 +1037,7 @@ function initMag(A){
     return''}
   // Estado
   const book=$i('book'),bL=$i('bL'),bR=$i('bR'),stage=$i('magStage');
-  const mob=()=>false; // dos hojas también en celular
+  const mob=()=>matchMedia('(max-width:760px) and (orientation:portrait)').matches; // celular vertical: una hoja grande
   let p=0,busy=false;            // p = página visible (celular) o página derecha del pliego (PC)
   const spreadOf=k=>k===0?0:Math.ceil(k/2);          // pliego que contiene la página k
   const LR=s=>s===0?[-1,0]:[2*s-1,2*s];
