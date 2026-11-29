@@ -538,6 +538,14 @@ footer b{color:#fff}
 .pg-cover .ci-s{display:flex;flex-wrap:wrap;gap:calc(var(--pw,300px)*.014) calc(var(--pw,300px)*.03)}
 .pg-cover .ci-s a{display:inline-flex;align-items:center;gap:.4em;color:#fff;text-decoration:none;font-size:calc(var(--pw,300px)*.027);font-weight:700;letter-spacing:.02em}
 .pg-cover .ci-s a:hover{text-decoration:underline}
+
+/* Carrito: botón de eliminar */
+.lact{display:flex;align-items:center;gap:6px}
+.ldel{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:#9a8f89;cursor:pointer;transition:.2s}
+.ldel:hover,.ldel:focus-visible{color:#fff;background:#b3202c;border-color:#b3202c}
+.li{transition:opacity .25s,transform .25s}.li.bye{opacity:0;transform:translateX(40px)}
+@media(max-width:420px){.li{grid-template-columns:56px minmax(0,1fr)}.li img{width:56px;height:74px}.lact{grid-column:2;justify-content:space-between}}
+.tot b{font-family:Manrope,system-ui,sans-serif!important;font-weight:800;font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
@@ -750,9 +758,9 @@ function addCart(id,size){const l=cart.find(l=>l.id===id&&l.size===size);if(l)l.
 function quick(id){const x=byId[id],fs=freeSizes(x);if(x.out){toast('Esta prenda está agotada');return}if(fs.length<=1)addCart(id,fs[0]||'');else{openP(id);toast('Elige tu talla')}}
 function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);store.set('favs',[...favs]);render(false,true);if(cur!==null)openP(cur,true)}
 function drawCart(){let tot=0,ask=0;
- $('#dList').innerHTML=cart.length?cart.map((l,i)=>{const x=byId[l.id];if(x.p!=null)tot+=x.p*l.qty;else ask++;return`<div class="li">${imgTag(x.img,x.n)}<div><h4>${esc(x.n)}</h4><div class="sub">${l.size?'Talla '+esc(l.size)+' · ':''}${x.p!=null?money(x.p)+' c/u':'Precio por WhatsApp'}</div></div><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.qty}</span><button data-cq="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<div class="empty">Tu carrito está vacío.<br>Añade prendas desde el catálogo.</div>';
+ $('#dList').innerHTML=cart.length?cart.map((l,i)=>{const x=byId[l.id];if(x.p!=null)tot+=x.p*l.qty;else ask++;return`<div class="li">${imgTag(x.img,x.n)}<div><h4>${esc(x.n)}</h4><div class="sub">${l.size?'Talla '+esc(l.size)+' · ':''}${x.p!=null?money(x.p)+' c/u':'Precio por WhatsApp'}</div></div><div class="lact"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.qty}</span><button data-cq="${i}" data-d="1" aria-label="Agregar uno">+</button></div><button class="ldel" data-cdel="${i}" aria-label="Eliminar ${esc(x.n)} del carrito" title="Eliminar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6m2.5 0-.8 13.1a2 2 0 0 1-2 1.9H8.3a2 2 0 0 1-2-1.9L5.5 6M10 11v6M14 11v6"/></svg></button></div></div>`}).join(''):'<div class="empty">Tu carrito está vacío.<br>Añade prendas desde el catálogo.</div>';
  const msg=()=>`Hola ${S.name||'Naroa Boutique'}, quiero hacer este pedido:\n`+cart.map(l=>{const x=byId[l.id];return`• ${l.qty} x ${x.n}${l.size?' — talla '+l.size:''}${x.p!=null?' — '+money(x.p*l.qty):' — precio por confirmar'}`}).join('\n')+`\n\nTotal estimado: ${money(tot)}${ask?' (+ '+ask+' por confirmar)':''}`+($('#dName')&&$('#dName').value.trim()?`\nA nombre de: ${$('#dName').value.trim()}`:'')+`\n¿Me confirman disponibilidad?`;
- $('#dFoot').innerHTML=cart.length?`<div class="tot"><span>Total estimado</span><b>${money(tot)}</b></div><div class="sub">${pct?`Con el ${pct}% de la promoción quedaría en ${money(Math.round(tot*(1-pct/100)))} (la tienda lo confirma). `:''}${tot>=999?'Tu envío va gratis.':'Te faltan '+money(999-tot)+' para envío gratis.'}</div>
+ $('#dFoot').innerHTML=cart.length?`<div class="tot"><span>Total estimado</span><b>${tot||!ask?money(tot)+(ask?' + por confirmar':''):'Por confirmar'}</b></div>${!tot&&ask?'<div class="sub">La tienda te confirma el precio por WhatsApp.</div>':''}<div class="sub"${!tot&&ask?' hidden':''}>${pct?`Con el ${pct}% de la promoción quedaría en ${money(Math.round(tot*(1-pct/100)))} (la tienda lo confirma). `:''}${tot>=999?'Tu envío va gratis.':'Te faltan '+money(999-tot)+' para envío gratis.'}</div>
  <input class="dfield" id="dName" placeholder="Tu nombre (opcional)" aria-label="Tu nombre"><a class="btn wa" id="sendWA" target="_blank" rel="noopener" href="#">Enviar pedido por WhatsApp</a><div class="sub" style="text-align:center">Se abre WhatsApp al ${esc(PHONE)} con tu pedido listo.</div><button class="linkbtn" id="emptyCart">Vaciar carrito</button>`:'';
  const s=$('#sendWA');if(s){const up=()=>s.href=waLink(msg());up();$('#dName').addEventListener('input',up)}}
 function openCart(){drawCart();$('#drawer').classList.add('show');$('#ov').classList.add('show');document.body.style.overflow='hidden'}
@@ -789,6 +797,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if(D.cat!==undefined)set({cat:D.cat});else if(D.col!==undefined)set({col:D.col});else if(D.sz!==undefined)set({sz:D.sz});
  else if(D.coll!==undefined){set({coll:st.coll===D.coll?'':D.coll});$('#catalogo').scrollIntoView()}
  else if(D.tag){closeAll();$('#q').value=D.tag;set({q:D.tag});$('#catalogo').scrollIntoView()}
+ else if(D.cdel!==undefined){const i=+D.cdel,li=t.closest('.li'),go=()=>{cart.splice(i,1);saveCart();toast('Prenda eliminada del carrito')};if(li&&!RM){li.classList.add('bye');setTimeout(go,260)}else go()}
  else if(D.cq!==undefined){const l=cart[+D.cq];l.qty+=+D.d;if(l.qty<1)cart.splice(+D.cq,1);saveCart()}
  else if(D.s){go(si+ +D.s)}else if(D.sd!==undefined){go(+D.sd)}
  else if(D.nav){const L=filtered(),k=L.findIndex(y=>y.id===cur),n=L[(k+ +D.nav+L.length)%L.length];if(n){$('#modal').classList.remove('swap');void $('#modal').offsetWidth;$('#modal').classList.add('swap');openP(n.id,true);$('#modal').scrollTop=0}}
@@ -975,11 +984,10 @@ function initMag(A){
   }
   const step=d=>{if(mob())flipTo(p+d,d);else{const s=spreadOf(p)+d;if(s<0||s>spreadOf(N-1))return;flipTo(s===0?0:2*s-1,d)}};
   function open(k){mag.hidden=false;mag.classList.add('show');document.body.style.overflow='hidden';p=Math.max(0,Math.min(N-1,k||0));paint();
-    if(!history.state||!history.state.mag)history.pushState({mag:1},'');setTimeout(()=>{const h=$i('magHint');h&&(h.style.opacity='0')},4000);$i('magX').focus()}
-  function close(fromPop){if(mag.hidden)return;mag.hidden=true;mag.classList.remove('show');document.body.style.overflow='';if(!fromPop&&history.state&&history.state.mag)history.back()}
+    setTimeout(()=>{const h=$i('magHint');h&&(h.style.opacity='0')},4000);$i('magX').focus()}
+  function close(){if(mag.hidden)return;mag.hidden=true;mag.classList.remove('show');document.body.style.overflow=document.querySelector('.modal.show,.drawer.show')?'hidden':''}
   window.openMag=open;
   $i('magEd').textContent=MED;$i('magX').onclick=()=>close();$i('magPrev').onclick=()=>step(-1);$i('magNext').onclick=()=>step(1);
-  addEventListener('popstate',()=>close(true));
   document.addEventListener('keydown',e=>{if(mag.hidden||document.querySelector('.modal.show'))return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape')close()});
   // Tocar el lado derecho/izquierdo de la revista pasa página
   book.addEventListener('click',e=>{const t=e.target.closest('button,a');if(t){const g=t.dataset.mgo;if(g!==undefined)flipTo(+g,+g>p?1:-1);return}
@@ -993,6 +1001,24 @@ function initMag(A){
     const sl=e.target.closest('.slide[data-magslide]');if(sl&&!e.target.closest('button,a'))open(pageOf[sl.dataset.magslide]??0)});
   const t=$i('magTeaser');if(t){t.hidden=false;$i('mtCover').innerHTML=img(cover.img,'Portada')+'<b>NAROA</b>';$i('mtTitle').textContent='Edición '+MED;$i('mtSub').textContent=`${N} páginas con ${P.length} looks · hojéala en tu celular o PC`;t.onclick=()=>open(0)}
 }
+
+// Botón "Atrás" del celular/navegador: cierra lo último que se abrió (ficha, carrito, revista o filtros) en vez de salir de la página.
+(function(){
+  const $q=q=>document.querySelector(q);
+  const isOpen={modal:()=>$q('#modal')?.classList.contains('show'),drawer:()=>$q('#drawer')?.classList.contains('show'),mag:()=>{const m=$q('#mag');return m&&!m.hidden},side:()=>$q('#catalogo')?.classList.contains('sopen')};
+  const count=()=>Object.values(isOpen).filter(f=>f()).length;
+  let depth=0,ignore=0;
+  const sync=()=>{const n=count();if(n>depth){for(let k=depth;k<n;k++)history.pushState({layer:k+1},'')}else if(n<depth){ignore+=1;history.go(-(depth-n))}depth=n};
+  const mo=new MutationObserver(sync);
+  ['#modal','#drawer','#mag','#catalogo'].forEach(q=>{const e=$q(q);if(e)mo.observe(e,{attributes:true,attributeFilter:['class','hidden']})});
+  addEventListener('popstate',()=>{
+    if(ignore){ignore--;return}
+    if(!depth)return;
+    depth--;
+    const click=q=>{const b=$q(q);b&&b.click()};
+    if(isOpen.modal())click('#mClose');else if(isOpen.drawer())click('#dClose');else if(isOpen.mag())click('#magX');else if(isOpen.side())click('#sideX');
+  });
+})();
 </script>
 </body>
 </html>
