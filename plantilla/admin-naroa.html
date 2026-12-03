@@ -445,7 +445,7 @@ h1 i,h2 i{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color
             <label class="f"><span>Cuenta u organización de GitHub</span><input id="cOwner" autocapitalize="none" spellcheck="false"></label>
             <label class="f"><span>Repositorio</span><input id="cRepo" autocapitalize="none" spellcheck="false"></label>
           </div>
-          <div class="fld"><label for="cToken">Llave de acceso (token)</label><div class="ipt"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg><input id="cToken" type="password" class="has-eye" autocomplete="off" spellcheck="false"><button type="button" class="eye" data-eye="cToken" aria-label="Mostrar llave" aria-pressed="false"></button></div><small style="color:var(--soft);font-size:13px">La llave se guarda solo en este dispositivo y nunca se publica.</small></div>
+          <div class="fld"><label for="cToken">Llave de acceso (token)</label><div class="ipt"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg><input id="cToken" type="password" class="has-eye" autocomplete="off" spellcheck="false"><button type="button" class="eye" data-eye="cToken" aria-label="Mostrar llave" aria-pressed="false"></button></div><small style="color:var(--soft);font-size:13px">La llave se guarda solo en este dispositivo y nunca se publica.</small><small style="color:var(--soft);font-size:13px;display:block;margin-top:6px">¿No tienes llave? Entra a GitHub con la cuenta dueña del repositorio y <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Panel%20del%20cat%C3%A1logo" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">créala aquí</a>: deja marcado solo <b>public_repo</b>, toca <b>Generate token</b> y pega la llave en este campo.</small></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" type="submit">Guardar y probar</button><button class="btn btn-ghost" type="button" id="connClear">Quitar conexión</button></div>
         </form>
       </div>
@@ -766,7 +766,9 @@ if (NETLIFY) $('#pubBtn').addEventListener('click', function(ev){ ev.stopImmedia
 });
 $('#pubBtn').addEventListener('click', function(){
   if (!dirty) { toast('No hay cambios por publicar'); return; }
-  var c = getConn(); if (!c || !c.token) { modal('Falta la conexión', 'Para publicar desde este dispositivo, primero configura la conexión en “Publicación”.', [ { label:'Ir a Publicación', cls:'btn-red', fn:function(){ go('publicar'); } } ]); return; }
+  var c = getConn(); if (!c || !c.token) {
+    if (view === 'publicar') { toast('Primero pega la llave y toca “Guardar y probar”'); $('#cToken').focus(); return; }
+    modal('Falta la conexión', 'Para publicar desde este dispositivo, primero configura la conexión en “Publicación”.', [ { label:'Ir a Publicación', cls:'btn-red', fn:function(){ go('publicar'); setTimeout(function(){ $('#cToken').focus(); }, 50); } } ]); return; }
   modal('Publicando…', 'Subiendo tus cambios al catálogo en línea.', []); $('#mProg').hidden = false; var bar = $('#mProg i');
   var out = clone(data), refs = [];
   out.products.forEach(function(p){ p.photos.forEach(function(ph, i){ if (ph.indexOf('pending:') === 0) refs.push({ p:p, i:i, k:ph }); }); });
