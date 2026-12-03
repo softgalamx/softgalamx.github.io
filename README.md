@@ -43,3 +43,11 @@ node tools/fichas-naroa.mjs                               # fichas con foto para
 Ahí el panel no usa GitHub: guarda en **Netlify Blobs** con las funciones de `naroa-boutique/netlify/functions/`
 (`datos`, `guardar`, `img`). Al marcar Agotado o Suspender se guarda solo y el catálogo lo muestra al instante.
 Los datos vigentes en Netlify son los del panel; `data.json` del repositorio solo se usa mientras el panel no haya guardado nada.
+
+## Publicación sin llaves (servidor SoftGala)
+
+En `softgalamx.github.io` el panel publica a través de la función **catalogo-publicar** de Supabase
+(proyecto `soft-gala`, código en `tools/supabase/catalogo-publicar/index.ts`). La llave de GitHub se guarda
+una sola vez en el servidor (tabla privada `catalogos_priv.config`) desde **Publicación → Conectar servidor**,
+con la contraseña del usuario principal. Después, cualquier aparato publica solo con su usuario y contraseña
+del panel: ningún aparato guarda la llave. El servidor valida la contraseña contra `<slug>/data.json`.

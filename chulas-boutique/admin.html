@@ -406,14 +406,14 @@ a{color:var(--red)}
     <section id="v-publicar" hidden>
       <div class="panel">
         <h2>Conexión para publicar</h2>
-        <p class="help">Se configura una sola vez en este dispositivo. Con ella, el botón <b>Publicar cambios</b> actualiza el catálogo en línea en 1 o 2 minutos.</p>
+        <p class="help" id="connHelp">Se configura una sola vez. Con ella, el botón <b>Publicar cambios</b> actualiza el catálogo en línea en 1 o 2 minutos.</p>
         <div class="note" id="connState">Sin conexión configurada en este dispositivo.</div>
         <form id="connForm" novalidate>
           <div class="cols">
             <label class="f"><span>Cuenta u organización de GitHub</span><input id="cOwner" autocapitalize="none" spellcheck="false"></label>
             <label class="f"><span>Repositorio</span><input id="cRepo" autocapitalize="none" spellcheck="false"></label>
           </div>
-          <div class="fld"><label for="cToken">Llave de acceso (token)</label><div class="ipt"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg><input id="cToken" type="password" class="has-eye" autocomplete="off" spellcheck="false"><button type="button" class="eye" data-eye="cToken" aria-label="Mostrar llave" aria-pressed="false"></button></div><small style="color:var(--soft);font-size:13px">La llave se guarda solo en este dispositivo y nunca se publica.</small><small style="color:var(--soft);font-size:13px;display:block;margin-top:6px">¿No tienes llave? Entra a GitHub con la cuenta dueña del repositorio y <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Panel%20del%20cat%C3%A1logo" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">créala aquí</a>: deja marcado solo <b>public_repo</b>, toca <b>Generate token</b> y pega la llave en este campo.</small></div>
+          <div class="fld"><label for="cToken">Llave de acceso (token)</label><div class="ipt"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg><input id="cToken" type="password" class="has-eye" autocomplete="off" spellcheck="false"><button type="button" class="eye" data-eye="cToken" aria-label="Mostrar llave" aria-pressed="false"></button></div><small style="color:var(--soft);font-size:13px">La llave se guarda en el servidor de SoftGala: no queda en este aparato ni en el catálogo.</small><small style="color:var(--soft);font-size:13px;display:block;margin-top:6px">¿No tienes llave? Entra a GitHub con la cuenta dueña del repositorio y <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Panel%20del%20cat%C3%A1logo" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">créala aquí</a>: deja marcado solo <b>public_repo</b>, toca <b>Generate token</b> y pega la llave en este campo.</small></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" type="submit">Guardar y probar</button><button class="btn btn-ghost" type="button" id="connClear">Quitar conexión</button></div>
         </form>
       </div>
@@ -538,11 +538,11 @@ $('#loginForm').addEventListener('submit', function(e){
   sha256((acc ? acc.salt : 'x') + ':' + p).then(function(h){
     if (acc && h === acc.hash) {
       CUR = acc; SS.set(AUTH_KEY, acc.user); if ($('#lgRemember').checked) LS.set(AUTH_KEY, acc.user + '|' + acc.hash);
-      err.hidden = true; $('#lgPass').value = ''; enterApp();
+      err.hidden = true; $('#lgPass').value = ''; PW = p; enterApp();
     } else { err.hidden = false; err.textContent = 'Usuario o contraseña incorrectos.'; $('#lgPass').select(); }
   });
 });
-function enterApp(){ $('#loginView').hidden = true; $('#appView').hidden = false; window.scrollTo(0,0); render(); updatePill(); fillStore(); fillSec(); fillConn(); }
+function enterApp(){ $('#loginView').hidden = true; $('#appView').hidden = false; window.scrollTo(0,0); render(); updatePill(); fillStore(); fillSec(); fillConn(); checkSrv(); }
 $('#logout').addEventListener('click', function(){ SS.set(AUTH_KEY, null); LS.set(AUTH_KEY, null); location.reload(); });
 
 // ---------- navegación ----------
@@ -691,7 +691,7 @@ function fillConn(){ var c = getConn() || {}; $('#cOwner').value = c.owner || 's
   $('#connState').className = c.token ? 'okmsg' : 'note'; $('#connState').textContent = c.token ? 'Conectado a ' + c.owner + '/' + c.repo + '. Ya puedes publicar desde este dispositivo.' : 'Sin conexión configurada en este dispositivo.'; }
 function gh(c, path, opt){ opt = opt || {}; opt.headers = { 'Authorization':'Bearer ' + c.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' };
   return fetch('https://api.github.com/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + path, opt); }
-$('#connForm').addEventListener('submit', function(e){ e.preventDefault(); var c = { owner:$('#cOwner').value.trim(), repo:$('#cRepo').value.trim(), token:$('#cToken').value.trim() };
+$('#connForm').addEventListener('submit', function(e){ e.preventDefault(); if (ENSRV) { conectarSrv(); return; } var c = { owner:$('#cOwner').value.trim(), repo:$('#cRepo').value.trim(), token:$('#cToken').value.trim() };
   if (!c.owner || !c.repo || !c.token) { toast('Completa los tres campos'); return; }
   gh(c, '').then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); }).then(function(x){
     if (!x.ok) throw new Error(x.j && x.j.message || 'sin acceso');
@@ -699,6 +699,45 @@ $('#connForm').addEventListener('submit', function(e){ e.preventDefault(); var c
     c.branch = x.j.default_branch || 'main'; LS.set(CONN_KEY, JSON.stringify(c)); fillConn(); toast('Conexión lista ✓');
   }).catch(function(err){ $('#connState').className = 'err'; $('#connState').textContent = 'No se pudo conectar: ' + err.message + '. Revisa la cuenta, el repositorio y la llave.'; }); });
 $('#connClear').addEventListener('click', function(){ LS.set(CONN_KEY, null); fillConn(); toast('Conexión quitada de este dispositivo'); });
+
+// ---- Publicación por el servidor de SoftGala (Supabase · función catalogo-publicar) ----
+// La llave de GitHub vive solo en el servidor. Cualquier aparato publica con su usuario y contraseña del panel.
+var SRV = 'https://wrgmsdoygyzrhmiqpell.supabase.co/functions/v1/catalogo-publicar', SRV_LISTO = null, PW = null;
+var ENSRV = !/\.netlify\.app$/.test(location.hostname);
+function srv(o){ o.slug = PFX.replace(/\/$/, ''); return fetch(SRV, { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify(o) })
+  .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 401) PW = null; if (!r.ok) throw new Error(j.message || ('error ' + r.status)); return j; }); }); }
+function pedirClave(msg){ if (PW) return PW; var p = window.prompt(msg || 'Escribe tu contraseña del panel para publicar'); if (p) PW = p; return p || ''; }
+function checkSrv(){ if (!ENSRV) return; srv({ accion:'estado' }).then(function(j){ SRV_LISTO = !!j.listo; fillConn(); }).catch(function(){ SRV_LISTO = null; fillConn(); $('#connState').className = 'err'; $('#connState').textContent = 'No pude revisar el servidor de publicación. Revisa tu internet.'; }); }
+var _fillConnBase = fillConn; fillConn = function(){ _fillConnBase(); if (!ENSRV) return;
+  var st = $('#connState'), f = $('#connForm'), cols = f.querySelector('.cols'), btn = f.querySelector('button[type=submit]');
+  if (cols) cols.hidden = true; $('#connClear').hidden = true; if (btn) btn.textContent = 'Conectar servidor';
+  if (SRV_LISTO) { st.className = 'okmsg'; st.textContent = 'Publicación lista: desde cualquier aparato, el botón Publicar cambios sube tus cambios al catálogo en 1 o 2 minutos. No necesitas ninguna llave.'; f.hidden = true; $('#connHelp').hidden = true; }
+  else if (SRV_LISTO === false) { st.className = 'note'; st.textContent = 'Falta conectar el servidor (una sola vez para siempre). El usuario principal pega aquí la llave de GitHub y toca Conectar servidor.'; f.hidden = false; $('#connHelp').hidden = false; }
+  else { st.className = 'note'; st.textContent = 'Revisando la conexión…'; f.hidden = true; } };
+function conectarSrv(){ var t = $('#cToken').value.trim(); if (!t) { toast('Pega la llave de GitHub'); return; }
+  var p = pedirClave('Escribe la contraseña del usuario principal'); if (!p) return;
+  srv({ accion:'llave', user: CUR ? CUR.user : '', pass: p, token: t }).then(function(){ $('#cToken').value = ''; SRV_LISTO = true; fillConn(); toast('Servidor conectado ✓ Ya puedes publicar desde cualquier aparato'); })
+  .catch(function(err){ $('#connState').className = 'err'; $('#connState').textContent = 'No se pudo conectar: ' + err.message; }); }
+$('#pubBtn').addEventListener('click', function srvPub(ev){
+  if (!ENSRV) return; var c = getConn(); if (c && c.token && !SRV_LISTO) return; // aparato con llave propia: método anterior
+  ev.stopImmediatePropagation();
+  if (!dirty) { toast('No hay cambios por publicar'); return; }
+  if (SRV_LISTO === false) { modal('Falta conectar el servidor', 'Se hace una sola vez: el usuario principal pega la llave de GitHub en “Publicación”. Después se publica desde cualquier aparato sin llaves.', [ { label:'Ir a Publicación', cls:'btn-red', fn:function(){ go('publicar'); } } ]); return; }
+  var pass = pedirClave(); if (!pass) return; var who = CUR ? CUR.user : '';
+  modal('Publicando…', 'Subiendo tus cambios al catálogo en línea.', []); $('#mProg').hidden = false; var bar = $('#mProg i');
+  var out = clone(data), refs = [];
+  out.products.forEach(function(p){ p.photos.forEach(function(ph, i){ if (ph.indexOf('pending:') === 0) refs.push({ p:p, i:i, k:ph }); }); });
+  if (out.store.logo && out.store.logo.indexOf('pending:') === 0) refs.push({ logo:true, k:out.store.logo });
+  var total = refs.length + 1, done = 0, stamp = Date.now().toString(36);
+  function step(){ done++; bar.style.width = Math.round(done / total * 100) + '%'; }
+  var chain = Promise.resolve();
+  refs.forEach(function(r, n){ chain = chain.then(function(){ var nombre = (r.logo ? 'logo-' + stamp : r.p.id + '-' + stamp + '-' + n) + '.jpg';
+    return srv({ accion:'foto', user: who, pass: pass, nombre: nombre, base64: pending[r.k].split(',')[1] }).then(function(j){ if (r.logo) out.store.logo = j.path; else r.p.photos[r.i] = j.path; step(); }); }); });
+  chain.then(function(){ return srv({ accion:'datos', user: who, pass: pass, data: out }); })
+  .then(function(j){ step(); out.updated = j.updated; base = out; data = clone(out); pending = {}; clearDraft(); applyLogo(); render();
+    modal('¡Publicado! 🎉', 'Tus cambios estarán en el catálogo en 1 o 2 minutos.', [ { label:'Ver catálogo', fn:function(){ window.open('./', '_blank', 'noopener'); } }, { label:'Listo', cls:'btn-red' } ]); })
+  .catch(function(err){ modal('No se pudo publicar', 'Tus cambios siguen guardados en este dispositivo. Detalle: ' + err.message, [ { label:'Entendido', cls:'btn-red' } ]); });
+});
 
 function b64utf8(str){ var bytes = new TextEncoder().encode(str), bin = ''; for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
 function sha(c, path){ return gh(c, '/contents/' + path + '?ref=' + encodeURIComponent(c.branch || 'main')).then(function(r){ return r.ok ? r.json().then(function(j){ return j.sha; }) : null; }); }
