@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-25T03:50:22.072Z",
+ "updated": "2026-12-06T01:54:27.494Z",
  "auth": {
   "user": "admin",
-  "salt": "53de5a2661030e52",
-  "hash": "202105f72035b2bfed0e96c2f87bf1c6f4f9e85d5fe0ad7511000efdaf79b4a1"
+  "salt": "fcfe4b296e7d946c",
+  "hash": "a4f0d00fb5d62df1ff712b613e19a6905d0f4a0d5d69c30244064a4ba42b7ab8"
  },
  "store": {
   "id": "t_10ee297f",
@@ -357,7 +357,10 @@
    "collection": "Lo nuevo",
    "desc": "Escote cuadrado, fruncido al costado y mangas de malla transparente.",
    "active": true,
-   "stock": {}
+   "stock": {
+    "CH": "agotado",
+    "G": "agotado"
+   }
   },
   {
    "id": "nv14",
@@ -657,7 +660,9 @@
    "collection": "Otoño 2026",
    "desc": "",
    "active": true,
-   "stock": {}
+   "stock": {
+    "CH": "agotado"
+   }
   },
   {
    "id": "n12",
@@ -2880,30 +2885,10 @@
    "stock": {}
   },
   {
-   "id": "n123",
-   "name": "Vestido Halter Negro",
-   "cat": "Vestidos",
-   "price": 1189,
-   "status": "disponible",
-   "sizes": [
-    "CH",
-    "M",
-    "G"
-   ],
-   "photos": [
-    "https://naroaboutique.com/images/products/1782864788_379a8479ed33.jpeg"
-   ],
-   "colors": "Negro",
-   "collection": "Night Out",
-   "desc": "",
-   "active": true,
-   "stock": {}
-  },
-  {
    "id": "n124",
    "name": "Vestido Satinado Escotado Negro",
    "cat": "Vestidos",
-   "price": 1749,
+   "price": null,
    "status": "disponible",
    "sizes": [
     "CH",
@@ -2911,7 +2896,8 @@
     "G"
    ],
    "photos": [
-    "https://naroaboutique.com/images/products/1782864564_17caf710d492.jpeg"
+    "https://naroaboutique.com/images/products/1782864564_17caf710d492.jpeg",
+    "img/n124-mxb6uoz1-0.jpg"
    ],
    "colors": "Negro",
    "collection": "Night Out",
@@ -3163,12 +3149,13 @@
    "id": "n137",
    "name": "Falda Corta Polka Dots Beige",
    "cat": "Faldas y shorts",
-   "price": 1089,
+   "price": null,
    "status": "disponible",
    "sizes": [
     "CH",
     "M",
-    "G"
+    "G",
+    "XS"
    ],
    "photos": [
     "https://naroaboutique.com/images/products/1781920016_f3fb042757fd.jpeg"
@@ -3183,12 +3170,10 @@
    "id": "n138",
    "name": "Set Azul de Short y Blusa",
    "cat": "Sets y rompers",
-   "price": 584,
+   "price": null,
    "status": "disponible",
    "sizes": [
-    "CH",
-    "M",
-    "G"
+    "M"
    ],
    "photos": [
     "https://naroaboutique.com/images/products/1781919623_ddf64f44c69b.jpeg"
@@ -3203,7 +3188,7 @@
    "id": "n139",
    "name": "Vestido Halter Escotado Café Corto",
    "cat": "Vestidos",
-   "price": 915,
+   "price": null,
    "status": "disponible",
    "sizes": [
     "CH",
@@ -3223,7 +3208,7 @@
    "id": "n140",
    "name": "Vestido Corto Negro con Mangas y Pedrería",
    "cat": "Vestidos",
-   "price": 449,
+   "price": null,
    "status": "disponible",
    "sizes": [
     "CH",
@@ -3243,11 +3228,9 @@
    "id": "n141",
    "name": "Vestido Corto Mesh Negro",
    "cat": "Vestidos",
-   "price": 1399,
-   "status": "disponible",
+   "price": null,
+   "status": "pocas",
    "sizes": [
-    "CH",
-    "M",
     "G"
    ],
    "photos": [
@@ -3263,7 +3246,7 @@
    "id": "n142",
    "name": "Vestido Midi Floral Rojo con Encaje",
    "cat": "Vestidos",
-   "price": 1208,
+   "price": null,
    "status": "disponible",
    "sizes": [
     "CH",
@@ -3283,7 +3266,7 @@
    "id": "n143",
    "name": "Vestido Largo Ocre con Mariposas",
    "cat": "Vestidos",
-   "price": 1269,
+   "price": null,
    "status": "disponible",
    "sizes": [
     "CH",
